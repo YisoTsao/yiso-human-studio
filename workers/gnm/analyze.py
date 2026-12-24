@@ -118,7 +118,11 @@ def analyze(img: np.ndarray, face_index: int | None = None, lm=None) -> dict:
     else:
         check("exposure", "ok", "曝光", "曝光適中，無明顯過暗或過曝。")
 
-    pad = min(x0, y0, W - x1, H - y1)
+    # 特徵點含頸部；是否出框只看下巴以上
+    T = np.asarray(model.head().template_vertex_positions)
+    chin = T[np.asarray(model.head().vertex_group("chin_region")) > 0][:, 1].min()
+    face = L[T[idx][:, 1] >= chin]
+    pad = min(face[:, 0].min(), face[:, 1].min(), W - face[:, 0].max(), H - face[:, 1].max())
     if y1 - y0 < 220:
         check("size", "warn", "臉部太小", f"臉部高度只有 {round(y1 - y0)} px，建議至少 220 px。", f["box"])
     elif pad < -0.04 * (y1 - y0):

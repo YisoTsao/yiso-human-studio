@@ -30,6 +30,9 @@ FILES = [
     ("GMR 網格回歸", f"{HF}/gmr-v4/resolve/main/v4_0/tflite/gmr_head/model.tflite", "prediction/v4_0/gmr/head/vit_large/model.tflite"),
     ("GMR metadata", f"{HF}/gmr-v4/resolve/main/v4_0/tflite/gmr_head/metadata.json", "prediction/v4_0/gmr/head/vit_large/metadata.json"),
 ]
+SEG = "segmentation/selfie_multiclass_256x256.tflite"
+FILES.append(("MediaPipe 頭髮與皮膚分割", "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite", SEG))
+PINNED = {SEG: "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0"}  # 來源不提供 SHA-256，改用固定值
 LOCK = MODELS / "models.lock.json"
 
 
@@ -70,6 +73,7 @@ def fetch(item) -> dict:
     dst = MODELS / rel
     dst.parent.mkdir(parents=True, exist_ok=True)
     size, sha = _head(url)
+    sha = sha or PINNED.get(rel)
     part = dst.with_suffix(dst.suffix + ".part")
     if not dst.exists():
         for attempt in range(3):  # 首次＋最多自動重試兩次
@@ -114,7 +118,7 @@ def main() -> int:
         m = missing()
         print("權重齊全" if not m else "缺少：\n  " + "\n  ".join(m))
         return 1 if m else 0
-    print("來源：Hugging Face google/gnm-v4、glr-v4、gmr-v4（Apache-2.0），合計約 4 GB")
+    print("來源：Hugging Face google/gnm-v4、glr-v4、gmr-v4，以及 Google MediaPipe（皆為 Apache-2.0），合計約 4 GB")
     with cf.ThreadPoolExecutor(3) as ex:
         out = list(ex.map(fetch, FILES))
     LOCK.write_text(json.dumps(out, indent=2, ensure_ascii=False), "utf-8")

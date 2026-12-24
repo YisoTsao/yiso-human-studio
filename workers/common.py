@@ -15,6 +15,7 @@ os.environ.setdefault("JAX_PLATFORMS", "cpu")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
 
 GNM_COMMIT = "69a73d4e70c0daacdb2af9e71cc8e52260868781"
+M2H_COMMIT = "7024f0399b3382e0c490a2a0fcf12e113f9886e9"
 MODEL_VERSION = "gnm-v4_0"
 SCHEMA_VERSION = 1
 

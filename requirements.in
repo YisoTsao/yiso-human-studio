@@ -1,0 +1,37 @@
+# 直接依賴；鎖定版本見 requirements.lock（uv pip compile requirements.in -o requirements.lock --python-version 3.12）
+# GNM 本體不在 PyPI，由 tools/setup.sh 以固定 commit 安裝（--no-deps）。
+# --- google-gnm[predict-all] ---
+absl-py
+etils
+imageio
+immutabledict
+importlib_resources
+jaxtyping
+numpy
+opencv-python
+opt-einsum
+rtree
+scipy
+tqdm
+trimesh
+typeguard==2.13.3
+typing_extensions
+ai-edge-litert
+chex
+einops
+jax
+matplotlib
+mediapy
+optax>=0.2.4
+pillow
+pygltflib
+drjit
+mitsuba
+# --- 本專案 ---
+numba
+fastapi
+uvicorn
+python-multipart
+httpx
+pytest
+pytest-xdist
