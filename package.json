@@ -1,0 +1,10 @@
+{
+  "name": "yiso-human-studio",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "build": "cd apps/studio && bun run build",
+    "test:e2e": "cd apps/studio && bunx playwright test"
+  },
+  "dependencies": { "meshoptimizer": "^0.25.0" }
+}

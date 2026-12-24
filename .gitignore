@@ -1,0 +1,14 @@
+.venv/
+vendor/
+models/
+data/
+out/
+node_modules/
+apps/studio/.next/
+apps/studio/out/
+__pycache__/
+*.pyc
+.pytest_cache/
+test-results/
+playwright-report/
+*.log

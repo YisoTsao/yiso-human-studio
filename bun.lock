@@ -1,0 +1,20 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "yiso-human-studio",
+      "dependencies": {
+        "meshoptimizer": "^0.25.0",
+      },
+    },
+    "apps/studio": {
+      "name": "studio",
+    },
+  },
+  "packages": {
+    "meshoptimizer": ["meshoptimizer@0.25.0", "", {}, "sha512-ewwuAo3ujPZ7T3Y2oTkEoLlXvNOqnr0cjyAxfv5djXJqwD9QlxDDO0qGtsqB4Z9QUVvhruKXg9q/xfK9I5S1xQ=="],
+
+    "studio": ["studio@workspace:apps/studio"],
+  }
+}
