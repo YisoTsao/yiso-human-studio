@@ -12,3 +12,5 @@ __pycache__/
 test-results/
 playwright-report/
 *.log
+*.tsbuildinfo
+apps/studio/next-env.d.ts

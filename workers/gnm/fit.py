@@ -16,13 +16,23 @@ from workers.common import JobError, report
 from workers.gnm import imageio, model
 
 
+def _threads():
+    """LiteRT 預設只用單執行緒；用滿效能核心，結果不變。"""
+    import os
+
+    from gnm.prediction.predictors.backends import tflite
+
+    return tflite.TFLiteOptions(num_threads=int(os.environ.get("YHS_THREADS", max(1, (os.cpu_count() or 2) // 2))))
+
+
 def _lm_model(preset: str):
     from gnm.prediction.models import catalog
     from gnm.prediction.predictors import landmarks
     from gnm.shape import gnm_numpy as g
 
     return landmarks.LandmarkModel.from_remote(
-        version=g.GNMMajorVersion.V4, variant=g.GNMVariant.HEAD, preset=catalog.LandmarkModelPreset(preset))
+        version=g.GNMMajorVersion.V4, variant=g.GNMVariant.HEAD, preset=catalog.LandmarkModelPreset(preset),
+        backend_options=_threads())
 
 
 class _Boxes:
@@ -54,7 +64,7 @@ class _Boxes:
 
 
 def fit(images: list[np.ndarray], *, mode: str = "refined", landmark_preset: str = "vit_large",
-        face_boxes: list | None = None, holdout: int | None = None, focal_scale: float = 1.0) -> dict:
+        face_boxes: list | None = None, holdout: int | None = None, focal_scale: float | list[float] = 1.0) -> dict:
     """images：同尺寸正方形 RGB。回傳純 numpy 結果。"""
     import jax.numpy as jnp
     from gnm.prediction import gnm_loader
@@ -94,12 +104,21 @@ def fit(images: list[np.ndarray], *, mode: str = "refined", landmark_preset: str
     for proc in builder.processors[1:]:
         c, p = proc.process(c, p)
     c, p = landmark_weights.OutOfFrameWeightsProcessor().process(c, p)
-    c, p = intrinsics.IntrinsicsFromImageSizeProcessor(focal_scale=focal_scale).process(c, p)
+    scales = np.broadcast_to(np.asarray(focal_scale, np.float32), (n,))
+    c, p = intrinsics.IntrinsicsFromImageSizeProcessor(focal_scale=float(scales[0])).process(c, p)
+    if np.ptp(scales) > 1e-6:  # 每張照片的鏡頭不同：第一張設定的焦距依比例換成各自的
+        fl = p.camera.focal_length
+        axes = [k for k, m in enumerate(fl.value.shape[:-1]) if m == n]
+        if len(axes) != 1:
+            raise RuntimeError(f"焦距參數形狀不符：{fl.value.shape}")
+        ratio = (scales / scales[0]).reshape([n if k == axes[0] else 1 for k in range(fl.value.ndim)])
+        p = dataclasses.replace(p, camera=dataclasses.replace(p.camera, focal_length=fl.update(fl.value * jnp.asarray(ratio))))
 
     t = time.time()
     report("initial_mesh", "load_gmr")
     gm = gmr.GMRModel.from_remote(version=g.GNMMajorVersion.V4, variant=g.GNMVariant.HEAD,
-                                  preset=catalog.GMRModelPreset.VIT_LARGE, signature="inference_with_camera_to_image")
+                                  preset=catalog.GMRModelPreset.VIT_LARGE, signature="inference_with_camera_to_image",
+                                  backend_options=_threads())
     c, p = gmrp.GMRProcessor(model=gm, gnm_np=gnm_np).process(c, p)
     del gm
     gc.collect()

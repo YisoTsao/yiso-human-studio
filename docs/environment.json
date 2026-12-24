@@ -1,0 +1,99 @@
+{
+  "platform": "macOS-15.4.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "chip": "Apple M2",
+  "memoryGB": 16,
+  "python": "3.12.8",
+  "bun": "1.4.3",
+  "gnmCommit": "69a73d4e70c0daacdb2af9e71cc8e52260868781",
+  "gnmCommitExpected": "69a73d4e70c0daacdb2af9e71cc8e52260868781",
+  "gnmCommitMatches": true,
+  "gnmLicense": "Apache-2.0",
+  "modelVersion": "gnm-v4_0",
+  "missingWeights": [],
+  "weights": [
+    {
+      "file": "v4_0/gnm_head.npz",
+      "url": "https://huggingface.co/google/gnm-v4/resolve/main/v4_0/gnm_head.npz",
+      "bytes": 53838789,
+      "sha256": "89bfb586614cf9baf7afbbe552877d6e96ea9d1877117fb8d01ebca0b0a2fc44",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "v4_0/gnm_openxr_head.npz",
+      "url": "https://huggingface.co/google/gnm-v4/resolve/main/v4_0/gnm_openxr_head.npz",
+      "bytes": 33613623,
+      "sha256": "92b12b276fa9612c529ff58ff68847691ba31ec3551f498f8f7e32a5dc544229",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "v4_0/gnm_body.npz",
+      "url": "https://huggingface.co/google/gnm-v4/resolve/main/v4_0/gnm_body.npz",
+      "bytes": 78725750,
+      "sha256": "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "prediction/v4_0/landmarks/head/edge_xxs/model.tflite",
+      "url": "https://huggingface.co/google/glr-v4/resolve/main/v4_0/tflite/glr_head_small/model.tflite",
+      "bytes": 33359088,
+      "sha256": "3bc19356b095dd4973e9781c771eb0838787f7dc5c3e1544b56c7670d01cb174",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "prediction/v4_0/landmarks/head/edge_xxs/metadata.json",
+      "url": "https://huggingface.co/google/glr-v4/resolve/main/v4_0/tflite/glr_head_small/metadata.json",
+      "bytes": 74506,
+      "sha256": "6e3426d4e9d84eeef0fc6fd29b00ed01ce7ea57d7da85e729a00c16bf41102b2",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "prediction/v4_0/landmarks/head/vit_large/model.tflite",
+      "url": "https://huggingface.co/google/glr-v4/resolve/main/v4_0/tflite/glr_head_large/model.tflite",
+      "bytes": 1587717808,
+      "sha256": "78a9d416fa61f290d0c1a22be8a60626e0b6ce4befab048b8f8ba0e5039459cc",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "prediction/v4_0/landmarks/head/vit_large/metadata.json",
+      "url": "https://huggingface.co/google/glr-v4/resolve/main/v4_0/tflite/glr_head_large/metadata.json",
+      "bytes": 74506,
+      "sha256": "6e3426d4e9d84eeef0fc6fd29b00ed01ce7ea57d7da85e729a00c16bf41102b2",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "prediction/v4_0/gmr/head/vit_large/model.tflite",
+      "url": "https://huggingface.co/google/gmr-v4/resolve/main/v4_0/tflite/gmr_head/model.tflite",
+      "bytes": 1872660656,
+      "sha256": "6ad55f8ce0404940b7ac1da758ec7a663f7b433de20f6d3146c41506ddf7e877",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "prediction/v4_0/gmr/head/vit_large/metadata.json",
+      "url": "https://huggingface.co/google/gmr-v4/resolve/main/v4_0/tflite/gmr_head/metadata.json",
+      "bytes": 1615,
+      "sha256": "2f5a27643cbf29a6d534668f2228aa8b86e2d701e61c9c78d19225025dad15e8",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "segmentation/selfie_multiclass_256x256.tflite",
+      "url": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite",
+      "bytes": 16371837,
+      "sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0",
+      "license": "Apache-2.0"
+    }
+  ],
+  "packages": {
+    "google-gnm": "3.0.0",
+    "jax": "0.12.2",
+    "jaxlib": "0.12.2",
+    "numpy": "2.5.5",
+    "ai-edge-litert": "2.5.0",
+    "mitsuba": "3.10.0",
+    "drjit": "1.6.0",
+    "numba": "0.68.1",
+    "opencv-python": "5.1.0.95",
+    "trimesh": "5.2.6",
+    "fastapi": "0.168.4"
+  }
+}
